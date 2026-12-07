@@ -1,0 +1,26 @@
+== set5 ==
+image                 bic PSNR  bic SSIM   sr PSNR   sr SSIM
+baby.png                 35.71    0.9536     36.98    0.9654
+bird.png                 35.46    0.9730     37.74    0.9805
+butterfly.png            26.11    0.9109     27.85    0.9238
+head.png                 33.55    0.8603     34.29    0.8827
+woman.png                30.81    0.9486     32.53    0.9604
+MEAN                     32.33    0.9293     33.88    0.9425
+
+== set14 ==
+image                 bic PSNR  bic SSIM   sr PSNR   sr SSIM
+baboon.png               23.53    0.7130     24.17    0.7745
+barbara.png              26.68    0.8407     27.24    0.8706
+bridge.png               26.57    0.8171     27.46    0.8622
+coastguard.png           27.79    0.7888     29.08    0.8510
+comic.png                24.69    0.8640     26.09    0.9030
+face.png                 33.53    0.8603     34.27    0.8828
+flowers.png              29.03    0.9007     30.48    0.9244
+foreman.png              32.77    0.9480     34.12    0.9565
+lenna.png                33.36    0.9044     34.69    0.9201
+man.png                  27.92    0.8475     28.84    0.8763
+monarch.png              31.61    0.9572     33.33    0.9636
+pepper.png               33.63    0.8983     34.51    0.9064
+ppt3.png                 25.48    0.9362     27.24    0.9364
+zebra.png                29.32    0.9133     31.32    0.9412
+MEAN                     28.99    0.8707     30.20    0.8978

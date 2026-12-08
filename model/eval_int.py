@@ -1,5 +1,6 @@
 import numpy as np
 import torch
+import sys
 
 from model.data_utils import crop_to_even, downscale, list_images, load_y
 from model.evaluate import score, upscale_float
@@ -11,7 +12,7 @@ def main():
     model = TinySR()
     model.load_state_dict(torch.load("model/float_model.pt"))
     model.eval()
-    params = load_params()
+    params = load_params(sys.argv[1]) if len(sys.argv) > 1 else load_params()
     stats = {}
 
     for name in ("set5", "set14"):

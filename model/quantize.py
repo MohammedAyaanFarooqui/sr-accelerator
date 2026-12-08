@@ -1,4 +1,5 @@
 import math
+import sys
 
 import numpy as np
 import torch
@@ -52,12 +53,19 @@ def calibrate(model):
 
 
 def main():
+    weights = sys.argv[1] if len(sys.argv) > 1 else "model/float_model.pt"
+    out = sys.argv[2] if len(sys.argv) > 2 else "model/int8_params.npz"
+
+    float_model = TinySR()
+    float_model.load_state_dict(torch.load("model/float_model.pt"))
+    float_model.eval()
+
     model = TinySR()
-    model.load_state_dict(torch.load("model/float_model.pt"))
+    model.load_state_dict(torch.load(weights))
     model.eval()
 
     s_x0, s_out = 1.0 / 255.0, 1.0 / 255.0
-    s_x1, s_x2 = calibrate(model)
+    s_x1, s_x2 = calibrate(float_model)
     layers = [(model.conv1, s_x0, s_x1), (model.conv2, s_x1, s_x2), (model.conv3, s_x2, s_out)]
 
     params = {}
@@ -78,8 +86,8 @@ def main():
         print(f"layer {i}: s_w={s_w:.5f}  multiplier={m:.6f}  m0={m0}  shift={shift}  "
               f"|w_q| max={np.abs(w_q).max()}  |bias| max={np.abs(b_q).max()}")
 
-    np.savez("model/int8_params.npz", **params)
-    print("saved model/int8_params.npz")
+    np.savez(out, **params)
+    print(f"saved{out}")
 
 
 if __name__ == "__main__":

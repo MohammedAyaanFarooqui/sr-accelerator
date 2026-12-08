@@ -1,0 +1,27 @@
+SIM = icarus
+TOPLEVEL_LANG = verilog
+
+LAYER ?= 1
+P ?= 4
+export LAYER
+export P
+
+SIM_BUILD = sim_build_layer$(LAYER)_p$(P)
+VERILOG_SOURCES = $(PWD)/../rtl/mac.v $(PWD)/../rtl/requant.v $(PWD)/../rtl/tapmem.v $(PWD)/../rtl/conv_layer.v
+
+ifeq ($(LAYER),1)
+CFG = -Pconv_layer.CIN=1 -Pconv_layer.K=5 -Pconv_layer.COUT=16
+endif
+ifeq ($(LAYER),2)
+CFG = -Pconv_layer.CIN=16 -Pconv_layer.K=3 -Pconv_layer.COUT=16
+endif
+ifeq ($(LAYER),3)
+CFG = -Pconv_layer.CIN=16 -Pconv_layer.K=3 -Pconv_layer.COUT=4
+endif
+
+COMPILE_ARGS += -g2012 $(CFG) -Pconv_layer.P=$(P) -Pconv_layer.IMG_H=16 -Pconv_layer.IMG_W=16
+
+COCOTB_TOPLEVEL = conv_layer
+COCOTB_TEST_MODULES = test_layer
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

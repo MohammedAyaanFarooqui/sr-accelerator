@@ -1,0 +1,9 @@
+SIM = icarus
+TOPLEVEL_LANG = verilog
+SIM_BUILD = sim_build_tapmem
+VERILOG_SOURCES = $(PWD)/../rtl/tapmem.v
+
+COCOTB_TOPLEVEL = tapmem
+COCOTB_TEST_MODULES = test_tapmem
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

@@ -1,0 +1,9 @@
+SIM = icarus
+TOPLEVEL_LANG = verilog
+SIM_BUILD = sim_build_requant
+VERILOG_SOURCES = $(PWD)/../rtl/requant.v
+
+COCOTB_TOPLEVEL = requant
+COCOTB_TEST_MODULES = test_requant
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

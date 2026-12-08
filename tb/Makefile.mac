@@ -1,0 +1,13 @@
+SIM = icarus
+TOPLEVEL_LANG = verilog
+VERILOG_SOURCES = $(PWD)/../rtl/mac.v
+
+# cocotb 1.x names:
+TOPLEVEL = mac
+MODULE = test_mac
+# cocotb 2.x names (use these instead if your version starts with 2):
+# COCOTB_TOPLEVEL = mac
+# COCOTB_TEST_MODULES = test_mac
+SIM_BUILD = sim_build_mac
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

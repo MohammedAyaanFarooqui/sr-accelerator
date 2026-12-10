@@ -1,0 +1,22 @@
+SIM = icarus
+TOPLEVEL_LANG = verilog
+
+S ?= 16
+P1 ?= 16
+P2 ?= 16
+P3 ?= 4
+export S
+export P1 P2 P3
+
+SIM_BUILD = sim_build_top_s$(S)_$(P1)_$(P2)_$(P3)
+VERILOG_SOURCES = $(PWD)/../rtl/mac.v $(PWD)/../rtl/requant.v $(PWD)/../rtl/tapmem.v \
+                  $(PWD)/../rtl/conv_layer.v $(PWD)/../rtl/sr_top.v
+
+COMPILE_ARGS += -g2012 -I$(PWD)/../rtl \
+                -Psr_top.IMG_H=$(S) -Psr_top.IMG_W=$(S) \
+                -Psr_top.P1=$(P1) -Psr_top.P2=$(P2) -Psr_top.P3=$(P3)
+
+COCOTB_TOPLEVEL = sr_top
+COCOTB_TEST_MODULES = test_top
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

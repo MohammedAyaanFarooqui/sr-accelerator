@@ -50,7 +50,7 @@ module conv_layer #(
     localparam [2:0] PAD = K / 2;
     localparam [9:0] HH  = IMG_H;
     localparam [9:0] WW  = IMG_W;
-
+    // synthesis translate_off
     initial begin
         if (COUT % P != 0 || P >= TAPS) begin
             $display("conv_layer: need COUT %% P == 0 and P < TAPS (COUT=%0d P=%0d TAPS=%0d)",
@@ -58,14 +58,17 @@ module conv_layer #(
             $finish;
         end
     end
-
+    // synthesis translate_on
     // ---------------- weight and bias memories (loaded through the ports) ----------------
-    reg [7:0]  wmem [0:COUT*TAPS-1];     // layout: [output channel][input channel][ky][kx]
-    reg [23:0] bmem [0:COUT-1];
-    always @(posedge clk) begin
-        if (w_we) wmem[w_addr] <= w_data;
-        if (b_we) bmem[b_addr] <= b_data;
-    end
+        // The loader still writes the flat layout: address = output_channel * TAPS + tap.
+    // Here we split that address into (lane, address inside that lane's private memory).
+    wire [15:0] w_o    = w_addr / TAPS;          // output channel
+    wire [15:0] w_t    = w_addr % TAPS;          // tap number inside that channel
+    wire [15:0] w_lane = w_o % P;                // which lane owns this channel
+    wire [15:0] w_grp  = w_o / P;                // which pass (group) it belongs to
+    wire [15:0] w_loc  = w_grp * TAPS + w_t;     // address inside the lane's memory
+    wire [7:0]  b_lane = b_addr % P;
+    wire [7:0]  b_grp  = b_addr / P;
 
     // ---------------- issue side: counters that walk pixel, group and tap ----------------
     reg           busy_r, running, issue_done, done_r;
@@ -106,14 +109,18 @@ module conv_layer #(
     genvar l;
     generate
         for (l = 0; l < P; l = l + 1) begin : lane
+            reg  [7:0]             lw [0:NG*TAPS-1];   // this lane's weights only
+            reg  [23:0]            lb [0:NG-1];        // this lane's biases only
             reg  [7:0]             wq;
             reg  signed [23:0]     bq;
             wire signed [ACCW-1:0] lane_acc;
             reg  signed [ACCW-1:0] res_l;
 
             always @(posedge clk) begin
-                wq <= wmem[gbase + l * TAPS + tcnt];
-                bq <= bmem[gP + l];
+                if (w_we && w_lane == l) lw[w_loc] <= w_data;
+                if (b_we && b_lane == l) lb[b_grp] <= b_data;
+                wq <= lw[gbase + tcnt];
+                bq <= lb[cg];
                 if (l2) res_l <= lane_acc;       // sums are final in this cycle
             end
 
@@ -165,7 +172,7 @@ module conv_layer #(
                 if (last_k)             cky <= last_ky ? 3'd0 : cky + 3'd1;
                 if (last_k && last_ky)  cc  <= last_c  ? {CB{1'b0}} : cc + 1'b1;
                 if (last_t) begin
-                    gbase <= last_g ? 16'd0 : gbase + P * TAPS;
+                    gbase <= last_g ? 16'd0 : gbase + TAPS;
                     gP    <= last_g ? 8'd0  : gP + P;
                     cg    <= last_g ? {GB{1'b0}} : cg + 1'b1;
                     if (last_g) begin

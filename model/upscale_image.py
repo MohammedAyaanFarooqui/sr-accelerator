@@ -43,7 +43,9 @@ def main():
     y_arg = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--y=")), None)
 
     path = Path(args[0]).expanduser()
-    params = load_params(PARAMS)
+    params_path = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--params=")), PARAMS)
+    tag = "" if params_path == PARAMS else "_" + Path(params_path).parent.name
+    params = load_params(params_path)
     out_dir = Path("results")
     out_dir.mkdir(exist_ok=True)
 
@@ -59,7 +61,7 @@ def main():
     y_override = np.array(Image.open(y_arg).convert("L"), dtype=np.uint8) if y_arg else None
     sr, y_up = upscale_color(params, lowres, y_override)
     bic = lowres.resize((lowres.width * 2, lowres.height * 2), Image.BICUBIC)
-    sr.save(out_dir / f"{path.stem}_x2_model.png")
+    sr.save(out_dir / f"{path.stem}_x2_model{tag}.png")
     bic.save(out_dir / f"{path.stem}_x2_bicubic.png")
     print(f"{path.name}: {lowres.width}x{lowres.height} -> {sr.width}x{sr.height}")
 

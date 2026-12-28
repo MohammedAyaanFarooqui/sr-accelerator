@@ -1,0 +1,29 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'clk50'
+Slack : 3.273
+TNS   : 0.000
+
+Type  : Slow Model Hold 'clk50'
+Slack : 0.499
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'clk50'
+Slack : 6.933
+TNS   : 0.000
+
+Type  : Fast Model Setup 'clk50'
+Slack : 14.691
+TNS   : 0.000
+
+Type  : Fast Model Hold 'clk50'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'clk50'
+Slack : 7.500
+TNS   : 0.000
+
+------------------------------------------------------------

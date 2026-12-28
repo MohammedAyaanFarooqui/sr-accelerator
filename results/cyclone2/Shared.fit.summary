@@ -1,0 +1,16 @@
+Fitter Status : Successful - Sun Dec 20 17:04:53 2026
+Quartus II 64-Bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition
+Revision Name : Shared
+Top-level Entity Name : board_top
+Family : Cyclone II
+Device : EP2C5T144C8
+Timing Models : Final
+Total logic elements : 1,736 / 4,608 ( 38 % )
+    Total combinational functions : 1,315 / 4,608 ( 29 % )
+    Dedicated logic registers : 1,159 / 4,608 ( 25 % )
+Total registers : 1159
+Total pins : 6 / 89 ( 7 % )
+Total virtual pins : 0
+Total memory bits : 106,496 / 119,808 ( 89 % )
+Embedded Multiplier 9-bit elements : 8 / 26 ( 31 % )
+Total PLLs : 0 / 2 ( 0 % )

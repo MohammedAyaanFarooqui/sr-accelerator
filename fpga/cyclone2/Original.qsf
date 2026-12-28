@@ -1,0 +1,28 @@
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C5T144C8
+set_global_assignment -name TOP_LEVEL_ENTITY board_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY out_Original
+set_global_assignment -name VERILOG_INPUT_VERSION SYSTEMVERILOG_2005
+set_global_assignment -name SEARCH_PATH rtl
+set_global_assignment -name VERILOG_FILE rtl/mac.v
+set_global_assignment -name VERILOG_FILE rtl/requant.v
+set_global_assignment -name VERILOG_FILE rtl/tapmem.v
+set_global_assignment -name VERILOG_FILE rtl/uart.v
+set_global_assignment -name VERILOG_FILE rtl/conv_layer.v
+set_global_assignment -name VERILOG_FILE rtl/sr_top.v
+set_global_assignment -name VERILOG_FILE rtl/board_top.v
+set_global_assignment -name SDC_FILE uart.sdc
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_location_assignment PIN_17 -to clk50
+set_location_assignment PIN_3 -to heartbeat_n
+set_location_assignment PIN_7 -to loaded_n
+set_location_assignment PIN_9 -to busy_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to heartbeat_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to loaded_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to busy_n
+set_location_assignment PIN_40 -to uart_rx
+set_location_assignment PIN_41 -to uart_tx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_rx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_tx
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to uart_rx

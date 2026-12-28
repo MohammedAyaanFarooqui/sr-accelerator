@@ -1,2 +1,62 @@
 data/
 __pycache__/
+
+# Python
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Cocotb and Icarus Verilog
+sim_build*/
+results.xml
+*.vvp
+*.vcd
+*.fst
+/results/pe_sim
+
+# ModelSim and QuestaSim
+work/
+transcript
+*.wlf
+*.mpf.bak
+
+# Quartus II
+db/
+incremental_db/
+output_files/
+out_Shared/
+out_Original/
+*.qws
+*.sof
+*.pof
+*.jic
+*.smsg
+*.bak
+
+# Xilinx Vivado
+.Xil/
+*.runs/
+*.cache/
+*.sim/
+*.hw/
+*.gen/
+*.ip_user_files/
+*.jou
+vivado*.log
+*.str
+
+# Local FPGA test outputs
+/fpga/cyclone2/set5/
+/fpga/cyclone2/selftest_*.png
+/fpga/cyclone2/*_x2.png
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
